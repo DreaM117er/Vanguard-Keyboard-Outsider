@@ -1695,3 +1695,92 @@ I am `DreaM117er`, an amateur keyboard developer from Taiwan. If there are more 
 
 > As for pointing devices, I will find time to isolate them using a development board for pioneering and debugging later. Please wait for me a while.
 
+## Physical Workspace Migration
+
+Assuming your physical computer workspace has changed or migrated, or to put it another way—
+
+Assuming you have already set up the official `zmk-config` on your previous device or computer and successfully uploaded it to your `git` repository, then when switching to another computer or device, you can refer to the following process to get your workspace installed back:
+
+### Basic Environment Setup
+
+Because your computer environment is brand new, several necessary commands and packages need to be installed. First, open the terminal:
+
+Execute:
+``` bash
+sudo apt update
+```
+
+After running update, execute the following installation commands:
+``` bash
+sudo apt install -y git cmake ninja-build ccache python3 python3-pip python3-venv
+```
+
+The above step is to install all the required plugins in advance, which will make subsequent operations much smoother.
+
+> You can also install `gh` (GitHub CLI) if you prefer. Once set up, it’s quite friendly for your other `workflow`s later on.
+
+Next, install west:
+``` bash
+pip3 install west
+```
+
+After confirming there are no issues, proceed to set up the virtual environment, which is `zmk-env`. We need to pre-emptively fix the `imp` module error that `west update` complains about while inside this virtual environment.
+``` bash
+python3 -m venv ~/zmk-env
+source ~/zmk-env/bin/activate
+pip install --upgrade pip west pykwalify zmk
+```
+
+<br>
+
+### Network Connection Environment
+
+Next, before we set up the `zmk` environment, let's configure the network connection environment in advance. This acts as a safeguard to ensure the `git` repository can smoothly `clone` all the data to your local machine in one go.
+
+Therefore, we continue to execute the following commands in the terminal:
+``` bash
+git config --global http.postBuffer 524288000
+git config --global http.lowSpeedLimit 1000
+git config --global http.lowSpeedTime 600
+git config --global core.compression 0
+```
+
+Then, find your desired folder path, preemptively `clone` your "`your-zmk-config`" `Repo` from the `git` repository, and enter the `ZMK CLI` installation process.
+
+<br>
+
+### ZMK CLI
+
+Here, I don't recommend everyone strictly follow the official `ZMK` operation mode because the error rate is really high. However, I can't rule out that running through the official process once might not throw an error; it truly is an unsolvable black box.
+
+First, you need to install the necessary components for `ZMK CLI`:
+``` bash
+sudo apt install uv
+```
+
+Next, execute the official ZMK operations:
+``` bash
+uv tool install zmk
+uv tool update-shell
+```
+
+After finishing, have `zmk` lock onto the folder path of "`your-zmk-config`":
+``` bash
+zmk config user.home "/path/to/your-zmk-config"
+```
+
+Execute `zmk cd`, then enter the `config` folder. First, run `ls` to check if the previously set `west.yml` file is inside. If you successfully find it, execute:
+``` bash
+west init -l .
+```
+
+> This part is a bit special. Unlike the first setup where you prioritize running `west update`, you must first let `west` lock onto the previously configured `west.yml` settings file.
+
+After the `west init -l .` command finishes running, if the terminal prompts "`=== Initializing from existing manifest repository config`", then you execute:
+```
+west update
+```
+
+> Now you can smoothly run the `git` database process. If there are drastic changes to your network environment during this process (such as switching connections), be sure to press `Ctrl+C` to interrupt the `git` execution, and then run `west update` again.
+
+Once `west update` is completed, you can proceed to the "[Importing the Zephyr Engine](https://github.com/DreaM117er/Vanguard-Keyboard-Outsider/blob/main/about-zmk-eng.md#importing-the-zephyr-engine)" operation. Of course, you can skip the first step and start directly from the second point. After execution is complete, testing that the `west build` command can successfully compile the firmware means the environment migration is fully accomplished.
