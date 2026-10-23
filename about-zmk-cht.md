@@ -1695,9 +1695,9 @@ west build -p -b nice_nano -S studio-rpc-usb-uart -- -DSHIELD=<custom_keyboard> 
 sudo apt update
 ```
 
-update執行過後，再執行下列安裝指令：
+`update`執行過後，再執行下列安裝指令：
 ``` bash
-sudo apt install -y git cmake ninja-build ccache python3 python3-pip python3-venv
+sudo apt install -y git cmake ninja-build ccache python3 python3-pip python3-venv 
 ```
 
 上列是提前先將需要安裝的插件都先安裝好，這樣比較好後續的操作進行。
@@ -1709,11 +1709,12 @@ sudo apt install -y git cmake ninja-build ccache python3 python3-pip python3-ven
 pip3 install west
 ```
 
-確認沒問題之後，執行虛擬環境建置，也就是`zmk-env`。我們要再虛擬環境下，提前修正`west updat`報錯告知`imp`模組的錯誤。
+確認沒問題之後，執行虛擬環境建置，我們要在虛擬環境下，提前修正`west update`報錯告知`imp`模組的錯誤。
 ``` bash
 python3 -m venv ~/zmk-env
 source ~/zmk-env/bin/activate
 pip install --upgrade pip west pykwalify zmk
+pip install protobuf grpcio-tools
 ```
 
 <br>
@@ -1768,5 +1769,5 @@ west update
 
 > 接下來就能順利跑`git`資料庫流程了，這個過程當中若是網路環境有劇烈的變化（比如切換路線），務必按下`Ctrl+C`中斷`git`執行，然後再執行`west update`。
 
-一旦完成`west update`之後，接下來就能執行「[導入zephyr引擎](https://github.com/DreaM117er/Vanguard-Keyboard-Outsider/blob/main/about-zmk-cht.md#%E5%B0%8E%E5%85%A5-zephyr-%E5%BC%95%E6%93%8E)」的操作了，當然，第一步可以不用執行，我們從第二點開始執行，執行完畢之後，測試`west build`指令能成功編譯韌體就完成環境移轉了。
+一旦完成`west update`之後，接下來就能執行「[導入zephyr引擎](https://github.com/DreaM117er/Vanguard-Keyboard-Outsider/blob/main/about-zmk-cht.md#%E5%B0%8E%E5%85%A5-zephyr-%E5%BC%95%E6%93%8E)」的操作了，當然，我們從第二點開始執行，執行完畢之後，測試`west build`指令能成功編譯韌體就完成環境移轉了。
 

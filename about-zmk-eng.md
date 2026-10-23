@@ -1729,6 +1729,7 @@ After confirming there are no issues, proceed to set up the virtual environment,
 python3 -m venv ~/zmk-env
 source ~/zmk-env/bin/activate
 pip install --upgrade pip west pykwalify zmk
+pip install protobuf grpcio-tools
 ```
 
 <br>
